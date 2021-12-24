@@ -7,4 +7,4 @@
 - Develop a validation service class for a objects validation of any type `T`. 
     - The method `IsValid` of validation service return true if incoming object is valid and false overwise.
     - If the incoming in `IsValid` method object is invalid, the validation service provides information about the error messages registered for this object.
-- Develop unit tests.
+- Develop unit tests for attributes and service.
