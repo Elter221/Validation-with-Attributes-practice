@@ -1,6 +1,6 @@
 # Validation service
 
-- Develop a custom validation attributes for a fields and properties only
+- Develop a custom validation attributes (Don't use [ValidationAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.validationattribute?view=net-6.0)) for a fields and properties only
     - `StringLengthAttribute` wich specifies the minimum and maximum length of characters that are allowed in a data field;
     - `RequiredAttribute` wich specifies that a data field value is required;
     - `RangeAttribute` wich specifies the numeric range constraints for the value of a data field. 
