@@ -28,5 +28,4 @@ Estimated time to complete the task: 6h.
     ![](/Attributes.png) 
     
 - Develop unit tests for attributes and service.
- - Compare synchronous and asynchronous implementations of the methods. Make inferences about usage preference.
 
