@@ -3,12 +3,11 @@
 A advanced level task for practicing reflection and attributes.
 
 After completing this tis task, you will be able to:    
-    - query the metadata for types within an assembly at run time;  
-    - use common predefined attributes;  
-    - сreate simple custom attributes;  
-    - query attribute information at run time.  
 
-Before starting the task learn how to use `Task`/`Task<TResult>` classes and `async/await` key words in C#.
+- query the metadata for types within an assembly at run time;
+- use common predefined attributes;  
+- сreate simple custom attributes;  
+- query attribute information at run time.  
 
 Estimated time to complete the task: 6h.
 
