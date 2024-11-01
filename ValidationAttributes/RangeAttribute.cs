@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace ValidationAttributes
 {
+    [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
     internal sealed class RangeAttribute : Attribute
     {
         public RangeAttribute(int min, int max)
