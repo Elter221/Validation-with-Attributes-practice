@@ -23,7 +23,7 @@ namespace ValidationAttributes
 
         public string? ErrorMessage { get; private set; }
 
-        public bool InRange(object value)
+        public bool IsValid(object value)
         {
             this.EnsureCorrectBorders();
 

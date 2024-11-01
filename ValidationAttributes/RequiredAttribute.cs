@@ -20,7 +20,7 @@ namespace ValidationAttributes
 
         public bool CanBeEmpty { get; private set; }
 
-        public bool IsRequired(object value)
+        public bool IsValid(object value)
         {
             if (value == null)
             {
