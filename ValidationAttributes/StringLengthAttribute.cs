@@ -14,6 +14,7 @@ namespace ValidationAttributes
         {
             this.MinLength = minLen;
             this.MaxLength = maxLen;
+            this.ErrorMessage = null;
         }
 
         public int MinLength { get; private set; }
