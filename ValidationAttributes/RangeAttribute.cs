@@ -7,8 +7,7 @@ using System.Threading.Tasks;
 
 namespace ValidationAttributes
 {
-    [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
-    public sealed class RangeAttribute : Attribute
+    public sealed class RangeAttribute : ValidationAttribute
     {
         public RangeAttribute(int min, int max)
         {
@@ -28,13 +27,13 @@ namespace ValidationAttributes
 
         public double MaxDouble { get; private set; } = double.NaN;
 
-        public int Min { get; private set; } = int.;
+        public int Min { get; private set; } = int.MinValue;
 
         public int Max { get; private set; } = int.MaxValue;
 
-        public string? ErrorMessage { get; private set; }
+        public new string? ErrorMessage { get; private set; }
 
-        public bool IsValid(object value)
+        public override bool IsValid(object value)
         {
             this.EnsureCorrectBorders();
 

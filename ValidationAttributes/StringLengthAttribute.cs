@@ -7,8 +7,7 @@ using System.Threading.Tasks;
 
 namespace ValidationAttributes
 {
-    [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
-    public sealed class StringLengthAttribute : Attribute
+    public sealed class StringLengthAttribute : ValidationAttribute
     {
         public StringLengthAttribute(int minLen, int maxLen)
         {
@@ -21,9 +20,9 @@ namespace ValidationAttributes
 
         public int MaxLength { get; private set; }
 
-        public string? ErrorMessage { get; private set; }
+        public new string? ErrorMessage { get; private set; }
 
-        public bool IsValid(object value)
+        public override bool IsValid(object value)
         {
             this.EnsureCorrectLength();
 

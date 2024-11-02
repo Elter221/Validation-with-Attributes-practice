@@ -7,18 +7,17 @@ using System.Threading.Tasks;
 
 namespace ValidationAttributes
 {
-    [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
-    public sealed class RequiredAttribute : Attribute
+    public sealed class RequiredAttribute : ValidationAttribute
     {
         public RequiredAttribute()
         {
             this.ErrorMessage = null;
         }
 
-        public string? ErrorMessage { get; private set; }
+        public new string? ErrorMessage { get; private set; }
 
 
-        public bool IsValid(object value)
+        public override bool IsValid(object value)
         {
             if (value == null)
             {
