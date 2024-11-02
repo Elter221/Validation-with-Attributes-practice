@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace ValidationAttributes
 {
     [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
-    internal sealed class RangeAttribute : Attribute
+    public sealed class RangeAttribute : Attribute
     {
         public RangeAttribute(int min, int max)
         {
@@ -17,9 +17,20 @@ namespace ValidationAttributes
             this.ErrorMessage = null;
         }
 
-        public int Min { get; private set; }
+        public RangeAttribute(double min, double max)
+        {
+            this.MinDouble = min;
+            this.MaxDouble = max;
+            this.ErrorMessage = null;
+        }
 
-        public int Max { get; private set; }
+        public double MinDouble { get; private set; } = double.NaN;
+
+        public double MaxDouble { get; private set; } = double.NaN;
+
+        public int Min { get; private set; } = int.;
+
+        public int Max { get; private set; } = int.MaxValue;
 
         public string? ErrorMessage { get; private set; }
 
@@ -27,11 +38,24 @@ namespace ValidationAttributes
         {
             this.EnsureCorrectBorders();
 
-            int objIntVal = (int)value;
-            bool conditionMet = objIntVal >= this.Min && objIntVal <= this.Max;
-            this.ErrorMessage = conditionMet ?
-                this.ErrorMessage :
-                string.Format(CultureInfo.InvariantCulture, "Object is out of Range({0},{1})", this.Min, this.Max);
+            bool conditionMet = false;
+            if (!double.IsNaN(this.MinDouble))
+            {
+                double doubleVal = Convert.ToDouble(value, CultureInfo.InvariantCulture);
+                conditionMet = doubleVal >= this.MinDouble && doubleVal <= this.MaxDouble;
+                this.ErrorMessage = conditionMet ?
+                    this.ErrorMessage :
+                    string.Format(CultureInfo.InvariantCulture, "Double object is out of Range({0},{1})", this.MinDouble, this.MaxDouble);
+            }
+            else if (this.Min != int.MinValue)
+            {
+                int intVal = Convert.ToInt32(value, CultureInfo.InvariantCulture);
+                conditionMet = intVal >= this.Min && intVal <= this.Max;
+                this.ErrorMessage = conditionMet ?
+                    this.ErrorMessage :
+                    string.Format(CultureInfo.InvariantCulture, "Object is out of Range({0},{1})", this.Min, this.Max);
+            }
+
             return conditionMet;
         }
 
