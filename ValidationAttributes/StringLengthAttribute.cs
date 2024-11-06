@@ -7,20 +7,25 @@ using System.Threading.Tasks;
 
 namespace ValidationAttributes
 {
+    /// <summary>
+    /// Custom attribute class that checks whether incoming string has valid length.
+    /// </summary>
     public sealed class StringLengthAttribute : ValidationAttribute
     {
         public StringLengthAttribute(int minLen, int maxLen)
         {
-            this.MinLength = minLen;
-            this.MaxLength = maxLen;
-            this.ErrorMessage = null;
+            this.MinLen = minLen;
+            this.MaxLen = maxLen;
+            this.ErrorMessage = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "length is out of range, the Maximum length allowed = {0}, the Minimum length = {1}",
+                    this.MaxLen,
+                    this.MinLen);
         }
 
-        public int MinLength { get; private set; }
+        public int MinLen { get; private set; }
 
-        public int MaxLength { get; private set; }
-
-        public new string? ErrorMessage { get; private set; }
+        public int MaxLen { get; private set; }
 
         public override bool IsValid(object value)
         {
@@ -28,25 +33,19 @@ namespace ValidationAttributes
 
             int objLen = value == null ? 0 : ((string)value).Length;
 
-            bool lenCondition = objLen >= this.MinLength && objLen <= this.MaxLength;
-            this.ErrorMessage = lenCondition ? null :
-                string.Format(
-                    CultureInfo.InvariantCulture,
-                    "length is out of range, the Maximum length allowed = {0}, the Minimum length = {1}",
-                    this.MaxLength,
-                    this.MinLength);
+            bool lenCondition = objLen >= this.MinLen && objLen <= this.MaxLen;
             return lenCondition;
         }
 
         private void EnsureCorrectLength()
         {
-            if (this.MaxLength < 0)
+            if (this.MaxLen < 0)
             {
                 this.ErrorMessage = "MaxLength is below 0";
                 throw new ArgumentOutOfRangeException(this.ErrorMessage);
             }
 
-            if (this.MaxLength < this.MinLength)
+            if (this.MaxLen < this.MinLen)
             {
                 this.ErrorMessage = "MaxLength is smaller then MinLength";
                 throw new ArgumentOutOfRangeException(this.ErrorMessage);

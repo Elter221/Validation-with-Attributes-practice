@@ -7,21 +7,20 @@ using System.Threading.Tasks;
 
 namespace ValidationAttributes
 {
+    /// <summary>
+    /// Custom attribute class that checks if the value of the field/property is required.
+    /// </summary>
     public sealed class RequiredAttribute : ValidationAttribute
     {
         public RequiredAttribute()
         {
-            this.ErrorMessage = null;
+            this.ErrorMessage = "parameter must be set";
         }
-
-        public new string? ErrorMessage { get; private set; }
-
 
         public override bool IsValid(object value)
         {
             if (value == null)
             {
-                this.ErrorMessage = "Required Parameter is not set";
                 return false;
             }
 
