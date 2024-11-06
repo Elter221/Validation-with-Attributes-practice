@@ -29,8 +29,10 @@ namespace ValidationServiceTask
             this.count = 1;
 
             var props = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance);
+#pragma warning disable S3011 // Reflection should not be used to increase accessibility of classes, methods, or fields
             var fields = typeof(T).GetFields(BindingFlags.NonPublic | BindingFlags.Instance)
                 .Where(field => !field.Name.Contains("k__BackingField"));
+#pragma warning restore S3011 // Reflection should not be used to increase accessibility of classes, methods, or fields
 
             foreach (FieldInfo item in fields)
             {
